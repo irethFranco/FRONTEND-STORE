@@ -303,6 +303,20 @@ padding: 1rem;
 .producto {
   width: 100%;
 }
+.producto__nombre {
+  font-size: 1.4rem;        /* más pequeño */
+  text-align: center;
+  line-height: 1.2;
+  margin: 0.5rem 0;
+  
+  /* evita que se salga del cuadro */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;    /* máximo 2 líneas */
+  -webkit-box-orient: vertical;
+}
+
 
 
 /* FIX MOBILE GRID */
