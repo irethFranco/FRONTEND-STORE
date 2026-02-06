@@ -21,6 +21,9 @@ html {
 .header__logo{
   width: auto;
 }
+html, body {
+  overflow-x: hidden;
+}
 
 /*globales*/
 body {
@@ -112,11 +115,12 @@ doble guion bajo*/
   column-gap: 2rem; /*separacion al lado*/
   row-gap: 2rem; /*separacion hacia abajo*/
 }
-@media (min-width: 768px) {
+@media (max-width: 767px) {
   .grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
 .producto {
   background-color: var(--primarioOscuro);
   padding: 1rem; /*sse ven mas hacia adentro las imagenes*/
@@ -147,7 +151,7 @@ doble guion bajo*/
   min-height: 30rem;
   background-repeat: no-repeat;
   background-size: cover;
-    grid-column: 1 / 3; /* y aca es para las columnas osea que son 3*/
+      grid-column: 1 / 3; /* y aca es para las columnas osea que son 3*/
 
 }
 .grafico--camisas {
@@ -159,7 +163,6 @@ doble guion bajo*/
 @media (min-width: 768px) {
   .grafico--node{
     grid-row: 5 / 6;
-    grid-column: 2 / 4;
     
   }
 }
@@ -225,11 +228,18 @@ grid-row: 1 / 2;/*coloca la imagen ariba del texto en pantallas mas pequeñas*/
     
   }
 }
-.formulario{
-display: grid;
-grid-template-columns: repeat(2, 1fr); /*dos columnas en vista mas pequeña*/
-gap: 2rem;
+.formulario {
+  display: grid;
+  grid-template-columns: 1fr; /* móvil */
+  gap: 2rem;
 }
+
+@media (min-width:768px) {
+  .formulario {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .formulario__campo{
 border-color: var(--primarioOscuro);/*color del borde*/
 border-width: 1rem;/*ancho del borde del boton o formulario*/
@@ -249,10 +259,75 @@ padding: 1rem;
   padding: 2rem;
   transition: font-size .3% ease; /*cuando te coloques en el boton se agranda*/
   grid-column: 1 / 3; /*el boton va del 1 al 3 en pantalla mas pequeña*/
-
+  grid-column: 1 / -1;
 }
+
+
+
 .formulario__submit:hover{
   font-size: 2.4rem;
   cursor: pointer;
   background-color: var(--secundarioOscuro);
+}
+.camisa {
+  display: grid;
+  grid-template-columns: 1fr; /* móvil: una columna */
+  gap: 2rem;
+}
+
+@media (min-width:768px) {
+  .camisa {
+    grid-template-columns: repeat(2, 1fr); /* desktop */
+  }
+}
+.camisa__imagen {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.producto__imagen {
+  height: 180px; /* ajusta si quieres */
+}
+
+.producto {
+  width: 100%;
+}
+
+
+/* FIX MOBILE GRID */
+@media (max-width: 767px) {
+  .grafico {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+/* FIX DEFINITIVO MOBILE */
+@media (max-width: 767px) {
+  .grafico,
+  .grafico--camisas,
+  .grafico--node {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 20rem;
+  }
+}
+@media (max-width: 767px) {
+  .grafico--camisas {
+    grid-row: 4 / 5;
+  }
+
+  .grafico--node {
+    grid-row: 7 / 8;
+  }
 }
