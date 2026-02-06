@@ -1,0 +1,258 @@
+:root {
+  --primario: #9c27b0;
+  --primarioOscuro: #89119d;
+  --secundario: #ffce00;
+  --secundarioOscuro: rgb(233, 287, 2);
+  --blanco: #fff;
+  --negro: #000;
+  --azul: #0000ff;
+
+  --fuentePrincipal: "staatliches", cursive;
+}
+html {
+  box-sizing: border-box;
+  font-size: 62.5%;
+}
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+.header__logo{
+  width: auto;
+}
+
+/*globales*/
+body {
+  background-color: var(--primario);
+  font-size: 1.6rem;
+  line-height: 1.5;
+}
+p {
+  font-size: 1.8rem;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--blanco);
+}
+a {
+  text-decoration: none;
+}
+img {
+  width: 100%;
+}
+.contenedor {
+  max-width: 120rem;
+  margin: 0 auto; /*centrar el contenido*/
+}
+h1,
+h2,
+h3 {
+  text-align: center;
+  color: var(--secundario);
+  font-family: var(--fuentePrincipal);
+}
+h1 {
+  font-size: 4rem;
+}
+h2 {
+  font-size: 3.2rem;
+}
+h3 {
+  font-size: 2.4rem;
+}
+/*BEM: BLOQUE ELEMENTO Y MODIFICADOR
+metodologia para crear codigo reutilizable y ordenado
+de tus proyectos en CSS*
+
+/*REGLAS DE BEM*/
+/*se le da estilo a un bloque especifico*/
+/*primero se agrega el nombre del bloque y despues el de elemento
+ejemplo: <p class="cliente__nombre">.. </p>
+depende del bloque anterior por eso se le agrega
+doble guion bajo*/
+
+/*header*/
+.header {
+  display: flex;
+  justify-content: center;
+}
+.header__logo {
+  margin: 3rem 0;
+}
+.footer {
+  background-color: var(--primarioOscuro);
+  padding: 1rem 0;
+  margin-top: 2rem;
+}
+.footer__texto {
+  text-align: center;
+  font-family: var(--fuentePrincipal);
+  font-size: 2.2rem;
+}
+/*navegacion*/
+.navegacion {
+  background-color: var(--primarioOscuro);
+  padding: 1rem 0; /*ancho de la barra*/
+  display: flex;
+  justify-content: center;
+  gap: 2rem; /*separamos cada elemento de la barra de navegacion*/
+}
+.navegacion__enlace {
+  font-family: var(--fuentePrincipal);
+  color: var(--blanco);
+  font-size: 3rem; /*aumentar tamnaño de letra*/
+}
+.navegacion__enlace--activo,
+.navegacion__enlace:hover {
+  color: var(--secundario);
+}
+/* grid: siempre tener el codigo para cualquier pagina web */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 2rem; /*separacion al lado*/
+  row-gap: 2rem; /*separacion hacia abajo*/
+}
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.producto {
+  background-color: var(--primarioOscuro);
+  padding: 1rem; /*sse ven mas hacia adentro las imagenes*/
+  width: 100%;
+}
+
+.producto__informacion {
+}
+.producto__nombre {
+  font-size: 4rem; /*tamaño de la fuente*/
+}
+.producto__precio {
+  font-size: 2.8rem; /*tamaño de la fuente*/
+  color: var(--secundario);
+}
+.producto__nombre:hover{
+  color: var(--negro);
+}
+.producto__nombre,
+.producto__precio {
+  font-family: var(--fuentePrincipal);
+  margin: 1rem 0;
+  text-align: center;
+  line-height: 1.2; /*baja mas pa que no salga pegado al texto de arriba o qu eesta nates*/
+}
+/*graficos*/
+.grafico {
+  min-height: 30rem;
+  background-repeat: no-repeat;
+  background-size: cover;
+    grid-column: 1 / 3; /* y aca es para las columnas osea que son 3*/
+
+}
+.grafico--camisas {
+  grid-row: 2 / 3; /*cuentas las lineas horizonatales de donde 
+  la imagen va a ocuopar el espacio es decir
+  ocupa la liniea dos y 3 y por eso se coloca asi*/
+  background-image: url(../img/grafico1.jpg);
+}
+@media (min-width: 768px) {
+  .grafico--node{
+    grid-row: 5 / 6;
+    grid-column: 2 / 4;
+    
+  }
+}
+.grafico--node {
+  background-image: url(../img/grafico2.jpg);
+  grid-column: 1 / 3; /*para que no salga mocho*/
+  grid-row: 8 / 9; /*s eposiciona en la linea mas arriba */
+}
+.grafico--node{
+  grid-column: 2 / 4;
+  grid-row: 5 / 6;
+}
+/*NOSOTROS*/
+.nosotros{
+  display: grid;/*se pocisiona la imagen debajo del texto cuando sea ams pequeño la pantalla*/
+  grid-template-rows: repeat(2, auto);
+}
+@media (min-width:768px) {
+  .nosotros{
+grid-template-columns: repeat(2, 1fr);
+line-height: 2.6rem;
+column-gap: 2rem;
+}
+
+  }
+.nosotros__imagen{
+grid-row: 1 / 2;/*coloca la imagen ariba del texto en pantallas mas pequeñas*/
+}
+@media (min-width:768px) {
+  .nosotros__imagen{
+    grid-column: 2 / 3; /*para cuando se haga mas grande la imagen se coloque al lado derecho*/
+    
+  }
+} 
+/*BLOQUES DONDE ESTAN LOS ICONOS*/
+.bloques{
+  display: grid;
+ 
+  gap: 2rem;
+  line-height: 2.6rem;
+}
+@media (min-width:768px) {
+  .bloques{
+    grid-template-columns: repeat(4, 1fr);
+} 
+.bloque{
+  text-align: center;
+}
+.bloque__titulo{
+  margin: 0;
+}  
+}
+.camisa__contenido{
+  line-height: 2.6rem;
+  
+}
+/*pagina del producto*/
+@media (min-width:768px) {
+  .camisa{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 2rem;
+    
+  }
+}
+.formulario{
+display: grid;
+grid-template-columns: repeat(2, 1fr); /*dos columnas en vista mas pequeña*/
+gap: 2rem;
+}
+.formulario__campo{
+border-color: var(--primarioOscuro);/*color del borde*/
+border-width: 1rem;/*ancho del borde del boton o formulario*/
+border-style: solid;
+background-color: transparent;
+color: var(--blanco);
+font-size: 2rem;
+font-family: Arial, Helvetica, sans-serif;
+padding: 1rem;
+
+}
+.formulario__submit{
+  background-color: var(--secundario);
+  border: none;
+  font-size: 2rem;
+  font-family: var(--fuentePrincipal);
+  padding: 2rem;
+  transition: font-size .3% ease; /*cuando te coloques en el boton se agranda*/
+  grid-column: 1 / 3; /*el boton va del 1 al 3 en pantalla mas pequeña*/
+
+}
+.formulario__submit:hover{
+  font-size: 2.4rem;
+  cursor: pointer;
+  background-color: var(--secundarioOscuro);
+}
